@@ -124,3 +124,23 @@ To provide students with a centralized platform for managing academic tasks, stu
 **StudySync – Student Study Planner**
 
 A Full Stack Development Mini Project.
+
+## 📸 Project Screenshots
+
+### Login Page
+![Login](screenshots/Login.png)
+
+### Register Page
+![Register](screenshots/Register.png)
+
+### Dashboard
+![Dashboard](screenshots/Dashboard.png)
+
+### Tasks
+![Tasks](screenshots/tasks.png)
+
+### Study Schedule
+![Study Schedule](screenshots/schedule.png)
+
+### Progress Analytics
+![Progress Analytics](screenshots/progress.png)
