@@ -1,0 +1,535 @@
+
+import { useEffect, useState } from "react";
+
+import Header from "../components/Header";
+import StatCard from "../components/StatCard";
+import TaskList from "../components/TaskList";
+
+import {
+  getTasks,
+  addTask,
+  updateTask,
+  deleteTask,
+} from "../services/taskService";
+
+const FOCUS_API = "http://localhost:5000/api/focus";
+const STREAK_API = "http://localhost:5000/api/streaks";
+
+// JWT Authentication
+const getAuthHeaders = () => ({
+  Authorization: `Bearer ${localStorage.getItem("studysyncToken")}`,
+});
+
+// Handle array or object API responses
+const getArray = (data, key) => {
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data?.[key])) return data[key];
+  return [];
+};
+
+// Get logged-in user's display name
+const getLoggedInUserName = () => {
+  let user = {};
+
+  try {
+    const storedUser = localStorage.getItem("studysyncUser");
+    user = storedUser ? JSON.parse(storedUser) : {};
+  } catch (error) {
+    user = {};
+  }
+
+  const savedName =
+    user.fullName ||
+    user.name ||
+    user.username ||
+    user.displayName ||
+    localStorage.getItem("studysyncUsername") ||
+    localStorage.getItem("userName");
+
+  let name = savedName;
+
+  // If name is unavailable, use email username
+  if (!name) {
+    const email =
+      user.email ||
+      localStorage.getItem("studysyncEmail") ||
+      "";
+
+    name = email.includes("@")
+      ? email.split("@")[0]
+      : "Student";
+  }
+
+  // Format username
+  return String(name)
+    .replace(/[._-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (letter) => letter.toUpperCase()) || "Student";
+};
+
+// Safely get session date
+const getSessionDate = (session) => {
+  const dateValue =
+    session.completedAt ||
+    session.createdAt ||
+    session.sessionDate ||
+    session.date;
+
+  if (!dateValue) return null;
+
+  const date = new Date(dateValue);
+
+  return Number.isNaN(date.getTime()) ? null : date;
+};
+
+function Dashboard() {
+  const [tasks, setTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const [title, setTitle] = useState("");
+  const [subject, setSubject] = useState("");
+  const [priority, setPriority] = useState("Medium");
+  const [dueDate, setDueDate] = useState("");
+
+  const [extraStats, setExtraStats] = useState({
+    todayStudyMinutes: 0,
+    currentStreak: 0,
+    totalPoints: 0,
+  });
+
+  const userName = getLoggedInUserName();
+
+  // LOAD DASHBOARD DATA
+  const loadDashboardData = async () => {
+    try {
+      setError("");
+
+      const headers = getAuthHeaders();
+
+      const results = await Promise.allSettled([
+        getTasks(),
+
+        fetch(FOCUS_API, {
+          headers,
+        }).then(async (response) => {
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.message || "Focus data failed");
+          }
+
+          return data;
+        }),
+
+        fetch(STREAK_API, {
+          headers,
+        }).then(async (response) => {
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.message || "Streak data failed");
+          }
+
+          return data;
+        }),
+      ]);
+
+      // TASK DATA
+      if (results[0].status === "fulfilled") {
+        const taskData = results[0].value;
+
+        setTasks(
+          Array.isArray(taskData)
+            ? taskData
+            : taskData.tasks || []
+        );
+      } else {
+        console.error("Task loading error:", results[0].reason);
+        setError("Task data loading failed. Check your backend.");
+      }
+
+      // FOCUS SESSION DATA
+      let todayStudyMinutes = 0;
+
+      if (results[1].status === "fulfilled") {
+        const focusData = results[1].value;
+
+        const sessions = getArray(focusData, "sessions");
+
+        const today = new Date().toDateString();
+
+        todayStudyMinutes = sessions
+          .filter((session) => {
+            const sessionDate = getSessionDate(session);
+
+            if (!sessionDate) return false;
+
+            return (
+              sessionDate.toDateString() === today &&
+              session.completed !== false
+            );
+          })
+          .reduce(
+            (total, session) =>
+              total + (Number(session.duration) || 0),
+            0
+          );
+      } else {
+        console.error("Focus loading error:", results[1].reason);
+      }
+
+      // STREAK DATA
+      let currentStreak = 0;
+      let totalPoints = 0;
+
+      if (results[2].status === "fulfilled") {
+        const streakData = results[2].value;
+        const summary = streakData.summary || streakData;
+
+        currentStreak = Number(summary.currentStreak) || 0;
+        totalPoints = Number(summary.totalPoints) || 0;
+      } else {
+        console.error("Streak loading error:", results[2].reason);
+      }
+
+      setExtraStats({
+        todayStudyMinutes,
+        currentStreak,
+        totalPoints,
+      });
+
+    } catch (err) {
+      console.error("Dashboard error:", err);
+      setError("Dashboard data loading failed.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadDashboardData();
+  }, []);
+
+  // ADD TASK
+  const handleAddTask = async (e) => {
+    e.preventDefault();
+
+    if (!title.trim() || !subject.trim()) return;
+
+    try {
+      const newTask = await addTask({
+        title,
+        subject,
+        priority,
+        dueDate,
+      });
+
+      setTasks((prev) => [
+        newTask.task || newTask,
+        ...prev,
+      ]);
+
+      setTitle("");
+      setSubject("");
+      setPriority("Medium");
+      setDueDate("");
+
+      setError("");
+    } catch (err) {
+      console.error(err);
+      setError("Task adding failed.");
+    }
+  };
+
+  // TOGGLE TASK
+  const handleToggle = async (task) => {
+    try {
+      const updated = await updateTask(task._id, {
+        completed: !task.completed,
+      });
+
+      setTasks((prev) =>
+        prev.map((item) =>
+          item._id === task._id
+            ? updated.task || updated
+            : item
+        )
+      );
+    } catch (err) {
+      console.error(err);
+      setError("Task update failed.");
+    }
+  };
+
+  // DELETE TASK
+  const handleDelete = async (id) => {
+    try {
+      await deleteTask(id);
+
+      setTasks((prev) =>
+        prev.filter((task) => task._id !== id)
+      );
+    } catch (err) {
+      console.error(err);
+      setError("Task deletion failed.");
+    }
+  };
+
+  // TASK STATISTICS
+  const total = tasks.length;
+
+  const completed = tasks.filter(
+    (task) => task.completed
+  ).length;
+
+  const pending = total - completed;
+
+  const progress =
+    total === 0
+      ? 0
+      : Math.round((completed / total) * 100);
+
+  return (
+    <main className="main-content">
+
+      <Header />
+
+      {/* ERROR MESSAGE */}
+      {error && (
+        <div className="error-message">
+          {error}
+
+          <button
+            type="button"
+            onClick={() => setError("")}
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
+      {/* WELCOME SECTION */}
+      <section className="welcome-section">
+        <div>
+          <p className="welcome-tag">
+            YOUR LEARNING JOURNEY
+          </p>
+
+          <h1>
+            Welcome back, {userName}! 👋
+          </h1>
+
+          <p>
+            Stay focused, plan your day, and achieve your goals.
+          </p>
+        </div>
+
+        <div className="welcome-illustration">
+          📖
+          <span>✦</span>
+        </div>
+      </section>
+
+      {/* MAIN TASK STATISTICS */}
+      <section className="stats-grid">
+
+        <StatCard
+          title="Total Tasks"
+          value={total}
+          subtitle="All study tasks"
+          icon="📋"
+          color="blue"
+        />
+
+        <StatCard
+          title="Completed"
+          value={completed}
+          subtitle="Tasks finished"
+          icon="✓"
+          color="green"
+        />
+
+        <StatCard
+          title="Pending"
+          value={pending}
+          subtitle="Tasks remaining"
+          icon="⏳"
+          color="orange"
+        />
+
+        <StatCard
+          title="Progress"
+          value={`${progress}%`}
+          subtitle="Overall completion"
+          icon="📈"
+          color="purple"
+        />
+
+      </section>
+
+      {/* ADDITIONAL STUDY STATISTICS */}
+      <section className="dashboard-extra-stats">
+
+        <div className="dashboard-extra-card">
+          <span>⏱️</span>
+
+          <div>
+            <p>Today's Study Time</p>
+            <h2>{extraStats.todayStudyMinutes} min</h2>
+          </div>
+        </div>
+
+        <div className="dashboard-extra-card">
+          <span>🔥</span>
+
+          <div>
+            <p>Current Streak</p>
+            <h2>{extraStats.currentStreak} Days</h2>
+          </div>
+        </div>
+
+        <div className="dashboard-extra-card">
+          <span>⭐</span>
+
+          <div>
+            <p>Total Points</p>
+            <h2>{extraStats.totalPoints}</h2>
+          </div>
+        </div>
+
+      </section>
+
+      {/* TASKS AND ADD TASK FORM */}
+      <section className="dashboard-grid">
+
+        {/* MY STUDY TASKS */}
+        <div className="panel task-panel" id="tasks">
+
+          <div className="panel-header">
+            <div>
+              <h2>My Study Tasks</h2>
+              <p>Manage your daily learning activities</p>
+            </div>
+
+            <span className="task-count">
+              {pending} pending
+            </span>
+          </div>
+
+          {loading ? (
+            <p className="loading">
+              Loading tasks...
+            </p>
+          ) : (
+            <TaskList
+              tasks={tasks}
+              onToggle={handleToggle}
+              onDelete={handleDelete}
+            />
+          )}
+
+        </div>
+
+        {/* ADD NEW TASK */}
+        <div className="panel add-panel">
+
+          <div className="panel-header">
+            <div>
+              <h2>Add New Task</h2>
+              <p>Plan your next study session</p>
+            </div>
+          </div>
+
+          <form
+            onSubmit={handleAddTask}
+            className="task-form"
+          >
+
+            <label>Task Name</label>
+
+            <input
+              type="text"
+              placeholder="e.g. Study Data Structures"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              required
+            />
+
+            <label>Subject</label>
+
+            <input
+              type="text"
+              placeholder="e.g. Computer Science"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              required
+            />
+
+            <label>Priority</label>
+
+            <select
+              value={priority}
+              onChange={(e) => setPriority(e.target.value)}
+            >
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+
+            <label>Due Date</label>
+
+            <input
+              type="date"
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+            />
+
+            <button
+              className="add-button"
+              type="submit"
+            >
+              + Add Study Task
+            </button>
+
+          </form>
+
+        </div>
+
+      </section>
+
+      {/* STUDY PROGRESS */}
+      <section className="panel progress-panel">
+
+        <div className="panel-header">
+          <div>
+            <h2>Your Study Progress</h2>
+            <p>Keep going, every small step matters!</p>
+          </div>
+
+          <strong className="progress-number">
+            {progress}%
+          </strong>
+        </div>
+
+        <div className="progress-track">
+          <div
+            className="progress-fill"
+            style={{
+              width: `${progress}%`,
+            }}
+          />
+        </div>
+
+        <p className="progress-caption">
+          {completed} of {total} tasks completed
+        </p>
+
+      </section>
+
+    </main>
+  );
+}
+
+export default Dashboard;
