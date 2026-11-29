@@ -1,105 +1,126 @@
-
 # StudySync – Student Study Planner
 
-StudySync is a full-stack web application designed to help students organize their academic activities, manage study schedules, track productivity, and achieve their learning goals.
+StudySync is a full-stack web application designed to help students organize their academic activities, manage study schedules, track progress, and improve productivity.
 
-## Features
+## 🚀 Features
 
-- User Authentication
-- Dashboard
-- Task Management
-- Study Schedule
-- Exam Countdown
-- Focus Timer
-- Digital Study Notes
-- Progress Analytics
-- Smart Reminders
-- Study Streaks & Rewards
-- Notifications
-- Goals Management
-- Quiz & Flashcards
-- Habit Tracker
-- Study Materials Manager
-- Settings & Profile
-- Light and Dark Themes
+- **Dashboard** – View your study activities and progress.
+- **Task Management** – Create, update, delete, and track tasks.
+- **Study Schedule** – Organize daily study plans.
+- **Exam Countdown** – Track upcoming examinations.
+- **Focus Timer** – Improve concentration with focused study sessions.
+- **Digital Study Notes** – Create and manage study notes.
+- **Progress Analytics** – Monitor study performance and progress.
+- **Smart Reminders** – Stay updated with study reminders.
+- **Study Streaks** – Track consistent study habits.
+- **Notifications** – Receive important updates.
+- **Goals** – Set and monitor study goals.
+- **Quiz & Flashcards** – Practice and revise subjects.
+- **Habit Tracker** – Build productive study habits.
+- **Study Materials Manager** – Upload and organize learning materials.
+- **Settings & Profile** – Manage personal preferences and account settings.
+- **Authentication** – Secure registration and login.
 
-## Technology Stack
+## 🛠️ Tech Stack
 
 **Frontend**
 - React.js
 - Vite
-- JavaScript
 - CSS
+- JavaScript
 
 **Backend**
 - Node.js
 - Express.js
+- REST API
+- JWT Authentication
 
 **Database**
 - MongoDB Atlas
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 StudySync/
+│
 ├── backend/
 │   ├── config/
-│   ├── controllers/
-│   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   └── utils/
+│   ├── middleware/
+│   └── server.js
 │
 ├── frontend/
-│   ├── public/
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       └── services/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── App.jsx
+│   └── package.json
 │
 ├── .gitignore
 └── README.md
 ```
 
-## Installation and Setup
+## ⚙️ Installation & Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/yogamaridurai-source/StudySync-Student-Study-Planner.git
+cd StudySync-Student-Study-Planner
 ```
 
-### 2. Backend Setup
+### 2. Install Backend Dependencies
 
 ```bash
-cd StudySync-Student-Study-Planner/backend
+cd backend
 npm install
 ```
 
-Configure the required environment variables in the backend `.env` file.
-
-Start the backend:
-
-```bash
-npm start
-```
-
-### 3. Frontend Setup
+### 3. Install Frontend Dependencies
 
 Open another terminal:
 
 ```bash
-cd StudySync-Student-Study-Planner/frontend
+cd frontend
 npm install
+```
+
+### 4. Configure Environment Variables
+
+Create the required `.env` files inside the backend and frontend folders.
+
+Add your own configuration values. Do not upload passwords, API keys, or secret credentials to GitHub.
+
+### 5. Run the Application
+
+Start the backend using its configured development script:
+
+```bash
+npm run dev
+```
+
+Start the frontend in another terminal:
+
+```bash
 npm run dev
 ```
 
 Open the local URL displayed by Vite in your browser.
 
-## Project Objective
+## 🔐 Security
 
-To provide students with a centralized platform for managing academic tasks, improving study habits, monitoring progress, and maintaining consistent learning routines.
+- JWT-based authentication.
+- User-specific data access.
+- Environment variables for sensitive configuration.
+- `.env` files excluded from GitHub.
 
-## Developer
+## 🎯 Project Objective
 
-Developed as a Full Stack Development Mini Project.
+To provide students with a centralized platform for managing academic tasks, study schedules, examinations, learning materials, and productivity.
+
+## 👩‍💻 Developer
+
+**StudySync – Student Study Planner**
+
+A Full Stack Development Mini Project.
