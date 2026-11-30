@@ -1,42 +1,55 @@
-# StudySync – Student Study Planner
+# 📚 StudySync – Student Study Planner
 
-StudySync is a full-stack web application designed to help students organize their academic activities, manage study schedules, track progress, and improve productivity.
+**Plan Smarter. Study Better. Achieve More.**
+
+StudySync is a full-stack web application designed to help students organize their academic activities, manage study schedules, track learning progress, and improve productivity through a centralized study management platform.
+
+🌐 **Live Demo:** https://studysync-frontend-qz5p.onrender.com
+
+---
 
 ## 🚀 Features
 
-- **Dashboard** – View your study activities and progress.
-- **Task Management** – Create, update, delete, and track tasks.
+### 📊 Academic Management
+- **Dashboard** – View study activities, tasks, and progress.
+- **Task Management** – Create, update, delete, and track academic tasks.
 - **Study Schedule** – Organize daily study plans.
 - **Exam Countdown** – Track upcoming examinations.
+- **Goals** – Set and monitor academic goals.
+
+### ⏱️ Productivity & Learning
 - **Focus Timer** – Improve concentration with focused study sessions.
 - **Digital Study Notes** – Create and manage study notes.
 - **Progress Analytics** – Monitor study performance and progress.
 - **Smart Reminders** – Stay updated with study reminders.
-- **Study Streaks** – Track consistent study habits.
-- **Notifications** – Receive important updates.
-- **Goals** – Set and monitor study goals.
+- **Study Streaks & Rewards** – Maintain consistent study habits.
+- **Habit Tracker** – Build productive daily habits.
 - **Quiz & Flashcards** – Practice and revise subjects.
-- **Habit Tracker** – Build productive study habits.
-- **Study Materials Manager** – Upload and organize learning materials.
-- **Settings & Profile** – Manage personal preferences and account settings.
+- **Study Materials Manager** – Upload, organize, search, and filter learning materials.
+
+### 🔐 Account Management
 - **Authentication** – Secure registration and login.
+- **Google Sign-In** – Login using a Google account.
+- **Email Verification** – Verify accounts through email.
+- **Settings & Profile** – Manage personal preferences and account settings.
+- **Notifications** – Receive important updates.
+- **Theme Settings** – Customize the application appearance.
 
-## 🛠️ Tech Stack
+---
 
-**Frontend**
-- React.js
-- Vite
-- CSS
-- JavaScript
+## 🛠️ Technology Stack
 
-**Backend**
-- Node.js
-- Express.js
-- REST API
-- JWT Authentication
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| Authentication | JWT, Google OAuth |
+| API | REST API |
+| Deployment | Render |
+| Version Control | Git, GitHub |
 
-**Database**
-- MongoDB Atlas
+---
 
 ## 📁 Project Structure
 
@@ -48,6 +61,8 @@ StudySync/
 │   ├── models/
 │   ├── routes/
 │   ├── middleware/
+│   ├── controllers/
+│   ├── utils/
 │   └── server.js
 │
 ├── frontend/
@@ -61,12 +76,15 @@ StudySync/
 └── README.md
 ```
 
+---
+
 ## ⚙️ Installation & Setup
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/yogamaridurai-source/StudySync-Student-Study-Planner.git
+
 cd StudySync-Student-Study-Planner
 ```
 
@@ -88,9 +106,18 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create the required `.env` files inside the backend and frontend folders.
+Create the required `.env` files in the backend and frontend folders.
 
-Add your own configuration values. Do not upload passwords, API keys, or secret credentials to GitHub.
+Configure the necessary environment variables, including:
+
+- MongoDB connection string
+- JWT secret
+- Google OAuth Client ID
+- Email configuration
+- Frontend URL
+- Backend API URL
+
+Use your own credentials. Never upload passwords, API keys, or secret credentials to GitHub.
 
 ### 5. Run the Application
 
@@ -108,30 +135,32 @@ npm run dev
 
 Open the local URL displayed by Vite in your browser.
 
+---
+
 ## 🔐 Security
 
 - JWT-based authentication.
+- Google OAuth authentication.
+- Email verification.
 - User-specific data access.
 - Environment variables for sensitive configuration.
 - `.env` files excluded from GitHub.
 
+---
+
 ## 🎯 Project Objective
 
-To provide students with a centralized platform for managing academic tasks, study schedules, examinations, learning materials, and productivity.
+To provide students with a centralized and user-friendly platform for managing academic tasks, study schedules, examinations, learning materials, and productivity while encouraging consistent study habits.
 
-## 👩‍💻 Developer
-
-**StudySync – Student Study Planner**
-
-A Full Stack Development Mini Project.
+---
 
 ## 📸 Project Screenshots
 
 ### Login Page
-![Login](screenshots/Login.png)
+![Login Page](screenshots/Login.png)
 
 ### Register Page
-![Register](screenshots/Register.png)
+![Register Page](screenshots/Register.png)
 
 ### Dashboard
 ![Dashboard](screenshots/Dashboard.png)
@@ -144,3 +173,19 @@ A Full Stack Development Mini Project.
 
 ### Progress Analytics
 ![Progress Analytics](screenshots/progress.png)
+
+---
+
+## 👩‍💻 Project Information
+
+**Project Name:** StudySync – Student Study Planner
+
+**Project Type:** Full Stack Development Mini Project
+
+**Domain:** Web Application Development
+
+**Developer:** StudySync Project Team
+
+---
+
+⭐ If you find this project useful, consider giving this repository a star!
