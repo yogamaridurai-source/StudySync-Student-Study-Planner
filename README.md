@@ -7,7 +7,17 @@ StudySync is a full-stack web application designed to help students organize the
 🌐 **Live Demo:** https://studysync-frontend-qz5p.onrender.com
 
 ---
+![React](https://img.shields.io/badge/React-2026-blue?logo=react)
+![Vite](https://img.shields.io/badge/Vite-Build-purple?logo=vite)
+![Node.js](https://img.shields.io/badge/Node.js-Backend-green?logo=node.js)
+![Express](https://img.shields.io/badge/Express.js-Framework-black?logo=express)
+![MongoDB](https://img.shields.io/badge/MongoDB-Database-green?logo=mongodb)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow?logo=javascript)
+![Render](https://img.shields.io/badge/Deployment-Render-purple?logo=render)
 
+**Project Status:** Completed  
+**Application Type:** Full Stack Web Application  
+**Deployment:** Live on Render
 ## 🚀 Features
 
 ### 📊 Academic Management
