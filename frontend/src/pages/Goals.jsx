@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:5000/api/goals";
+const API = "https://studysync-backend-mtgo.onrender.com/api/goals";
 
 function Goals() {
   const [goals, setGoals] = useState([]);

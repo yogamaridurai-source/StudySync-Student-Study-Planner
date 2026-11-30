@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "../App.css";
 
-const API = "http://localhost:5000/api/habits";
+const API = "https://studysync-backend-mtgo.onrender.com/api/habits";
 
 const authFetch = (url, options = {}) => {
   const token = localStorage.getItem("studysyncToken");

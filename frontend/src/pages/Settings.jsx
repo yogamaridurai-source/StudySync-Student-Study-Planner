@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 function Settings() {
-  const API = "http://localhost:5000/api/profile";
+  const API = "https://studysync-backend-mtgo.onrender.com/api/profile";
 
   const [profile, setProfile] = useState({
     fullName: "",

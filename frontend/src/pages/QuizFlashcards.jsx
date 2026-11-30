@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import "../App.css";
 
-const QUIZ_API = "http://localhost:5000/api/quizzes";
-const FLASHCARD_API = "http://localhost:5000/api/flashcards";
+const QUIZ_API = "https://studysync-backend-mtgo.onrender.com/api/quizzes";
+const FLASHCARD_API = "https://studysync-backend-mtgo.onrender.com/api/flashcards";
 
 function QuizFlashcards() {
   // Attach the logged-in user's JWT to every API request

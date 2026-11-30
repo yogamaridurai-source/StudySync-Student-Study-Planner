@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/tasks";
+const API_URL = "https://studysync-backend-mtgo.onrender.com/api/tasks";
 
 const getAuthHeaders = (includeContentType = false) => {
   const token = localStorage.getItem("studysyncToken");

@@ -39,7 +39,7 @@ function App() {
     const fetchTheme = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/profile",
+          "https://studysync-backend-mtgo.onrender.com/api/profile",
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem(
@@ -103,7 +103,7 @@ function App() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/auth/me",
+          "https://studysync-backend-mtgo.onrender.com/api/auth/me",
           {
             headers: {
               Authorization: `Bearer ${token}`,

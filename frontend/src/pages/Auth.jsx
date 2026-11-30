@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { GoogleLogin } from "@react-oauth/google";
 
 function Auth({ onAuthenticated }) {
-  const API = "http://localhost:5000/api/auth";
+  const API =  "https://studysync-backend-mtgo.onrender.com/api/auth";
 
   const [isRegister, setIsRegister] = useState(false);
   const [form, setForm] = useState({

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "../App.css";
 
-const API = "http://localhost:5000/api/materials";
+const API = "https://studysync-backend-mtgo.onrender.com/api/materials";
 
 function getToken() {
   return localStorage.getItem("studysyncToken");

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5000/api/notes";
+const API_URL = "https://studysync-backend-mtgo.onrender.com/api/notes";
 
 const getAuthHeaders = (includeContentType = false) => {
   const token = localStorage.getItem("studysyncToken");

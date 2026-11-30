@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5000/api/exams";
+const API_URL = "https://studysync-backend-mtgo.onrender.com/api/exams";
 
 const getAuthHeaders = () => ({
   Authorization: `Bearer ${localStorage.getItem("studysyncToken")}`,

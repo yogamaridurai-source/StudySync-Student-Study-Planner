@@ -1,9 +1,9 @@
 
 import { useEffect, useState } from "react";
 
-const TASK_API = "http://localhost:5000/api/tasks";
-const SCHEDULE_API = "http://localhost:5000/api/schedules";
-const FOCUS_API = "http://localhost:5000/api/focus";
+const TASK_API = "https://studysync-backend-mtgo.onrender.com/api/tasks";
+const SCHEDULE_API = "https://studysync-backend-mtgo.onrender.com/api/schedules";
+const FOCUS_API = "https://studysync-backend-mtgo.onrender.com/api/focus";
 
 // JWT Authentication
 const getAuthHeaders = () => ({

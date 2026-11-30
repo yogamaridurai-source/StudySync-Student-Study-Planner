@@ -12,8 +12,8 @@ import {
   deleteTask,
 } from "../services/taskService";
 
-const FOCUS_API = "http://localhost:5000/api/focus";
-const STREAK_API = "http://localhost:5000/api/streaks";
+const FOCUS_API = "https://studysync-backend-mtgo.onrender.com/api/focus";
+const STREAK_API = "https://studysync-backend-mtgo.onrender.com/api/streaks";
 
 // JWT Authentication
 const getAuthHeaders = () => ({

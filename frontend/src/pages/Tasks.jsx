@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import TaskList from "../components/TaskList";
 
-const API_URL = "http://localhost:5000/api/tasks";
+const API_URL = "https://studysync-backend-mtgo.onrender.com/api/tasks";
 
 function Tasks() {
   const [tasks, setTasks] = useState([]);

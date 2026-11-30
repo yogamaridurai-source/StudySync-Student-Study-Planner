@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5000/api/streaks";
+const API_URL = "https://studysync-backend-mtgo.onrender.com/api/streaks";
 
 const getAuthHeaders = (includeContentType = false) => {
   const token = localStorage.getItem("studysyncToken");

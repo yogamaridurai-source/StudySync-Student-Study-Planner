@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:5000/api";
+const API = "https://studysync-backend-mtgo.onrender.com/api";
 
 function Notifications() {
   const [notifications, setNotifications] = useState([]);

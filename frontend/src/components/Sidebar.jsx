@@ -24,7 +24,7 @@ import {
   LogOut,
 } from "lucide-react";
 
-const NOTIFICATION_API = "http://localhost:5000/api/notifications";
+const NOTIFICATION_API = "https://studysync-backend-mtgo.onrender.com/api/notifications";
 
 function getUserDetails() {
   try {

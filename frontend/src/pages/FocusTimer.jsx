@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5000/api/focus";
+const API_URL = "https://studysync-backend-mtgo.onrender.com/api/focus";
 
 // JWT authentication header
 const getAuthHeaders = () => ({
