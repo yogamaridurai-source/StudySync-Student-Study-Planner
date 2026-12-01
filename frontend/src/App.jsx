@@ -20,6 +20,12 @@ import StudyMaterials from "./pages/StudyMaterials";
 import Settings from "./pages/Settings";
 import Auth from "./pages/Auth";
 
+import {
+  LogOut,
+  X,
+  AlertCircle,
+} from "lucide-react";
+
 import "./App.css";
 
 function App() {
@@ -28,8 +34,9 @@ function App() {
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [theme, setTheme] = useState("light");
   const [showAuth, setShowAuth] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
 
-  // Load logged-in user's theme from MongoDB
+  // Load logged-in user's theme
   useEffect(() => {
     if (!user) {
       setTheme("light");
@@ -66,7 +73,7 @@ function App() {
     fetchTheme();
   }, [user, activePage]);
 
-  // Apply theme throughout application
+  // Apply theme
   useEffect(() => {
     const applyTheme = () => {
       const isDark =
@@ -138,10 +145,11 @@ function App() {
     checkLogin();
   }, []);
 
-  // Handle successful login or registration
+  // Successful login or registration
   const handleAuthenticated = (authenticatedUser) => {
     setUser(authenticatedUser);
     setShowAuth(false);
+    setShowLogoutModal(false);
     setActivePage("dashboard");
   };
 
@@ -156,7 +164,7 @@ function App() {
     setActivePage("dashboard");
   };
 
-  // Logout
+  // Confirm logout
   const handleLogout = () => {
     localStorage.removeItem("studysyncToken");
     localStorage.removeItem("studysyncUser");
@@ -165,6 +173,7 @@ function App() {
     setTheme("light");
     setActivePage("dashboard");
     setShowAuth(false);
+    setShowLogoutModal(false);
 
     document.body.classList.remove("dark-theme");
   };
@@ -177,46 +186,45 @@ function App() {
     );
   }
 
-  // Show login/register page when requested
+  // Login page
   if (!user && showAuth) {
     return (
       <div>
-       <button
-  type="button"
-  className="back-dashboard-button"
-  onClick={handleBackToDashboard}
->
-  ← Back to Dashboard
-</button>
+        <button
+          type="button"
+          className="back-dashboard-button"
+          onClick={handleBackToDashboard}
+        >
+          ← Back to Dashboard
+        </button>
 
         <Auth onAuthenticated={handleAuthenticated} />
       </div>
     );
   }
 
-  // PUBLIC DASHBOARD - No login required to view
- if (!user) {
-  return (
-    <div className="app-layout public-app-layout">
-
-      <Sidebar
-        activePage={activePage}
-        setActivePage={setActivePage}
-        isAuthenticated={false}
-        onLoginRequest={handleLoginRequest}
-      />
-
-      <main className="app-main-content">
-        <Dashboard
+  // Public dashboard
+  if (!user) {
+    return (
+      <div className="app-layout public-app-layout">
+        <Sidebar
+          activePage={activePage}
+          setActivePage={setActivePage}
           isAuthenticated={false}
           onLoginRequest={handleLoginRequest}
         />
-      </main>
 
-    </div>
-  );
-}
-  // LOGGED-IN USER APPLICATION
+        <main className="app-main-content">
+          <Dashboard
+            isAuthenticated={false}
+            onLoginRequest={handleLoginRequest}
+          />
+        </main>
+      </div>
+    );
+  }
+
+  // Logged-in application
   return (
     <div className="app-layout">
 
@@ -232,7 +240,11 @@ function App() {
             Welcome, {user.fullName || user.name || user.email}!
           </span>
 
-          <button onClick={handleLogout}>
+          <button
+            type="button"
+            onClick={() => setShowLogoutModal(true)}
+          >
+            <LogOut size={16} />
             Logout
           </button>
         </div>
@@ -245,34 +257,81 @@ function App() {
         )}
 
         {activePage === "tasks" && <Tasks />}
-
         {activePage === "schedule" && <StudySchedule />}
-
         {activePage === "exams" && <ExamCountdown />}
-
         {activePage === "focus" && <FocusTimer />}
-
         {activePage === "notes" && <StudyNotes />}
-
         {activePage === "analytics" && <ProgressAnalytics />}
-
         {activePage === "reminders" && <SmartReminders />}
-
         {activePage === "streaks" && <StreakRewards />}
-
         {activePage === "notifications" && <Notifications />}
-
         {activePage === "goals" && <Goals />}
-
         {activePage === "quizflashcards" && <QuizFlashcards />}
-
         {activePage === "habits" && <HabitTracker />}
-
         {activePage === "materials" && <StudyMaterials />}
-
         {activePage === "settings" && <Settings />}
 
       </main>
+
+      {/* LOGOUT CONFIRMATION MODAL */}
+      {showLogoutModal && (
+        <div
+          className="logout-modal-overlay"
+          onClick={() => setShowLogoutModal(false)}
+        >
+          <div
+            className="logout-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="logout-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="logout-modal-close"
+              onClick={() => setShowLogoutModal(false)}
+              aria-label="Close"
+            >
+              <X size={19} />
+            </button>
+
+            <div className="logout-modal-icon">
+              <LogOut size={27} />
+            </div>
+
+            <h2 id="logout-title">Confirm Logout</h2>
+
+            <p>
+              Are you sure you want to logout?
+            </p>
+
+            <small>
+              You will need to sign in again to access your
+              personal study dashboard and saved data.
+            </small>
+
+            <div className="logout-modal-actions">
+              <button
+                type="button"
+                className="logout-cancel-button"
+                onClick={() => setShowLogoutModal(false)}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="logout-confirm-button"
+                onClick={handleLogout}
+              >
+                <LogOut size={16} />
+                Yes, Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
