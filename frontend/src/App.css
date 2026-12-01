@@ -6060,3 +6060,69 @@ body.dark-theme .notifications-page h1,
 body.dark-theme .notifications-page h2 {
   color: #edf2fa !important;
 }
+
+/* HEADER LOGIN BUTTON */
+.header-login-button {
+  background: linear-gradient(135deg, #6558e8, #8175f2);
+  color: #ffffff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(101, 88, 232, 0.2);
+}
+
+.header-login-button:hover {
+  background: linear-gradient(135deg, #5144d2, #7063e8);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(101, 88, 232, 0.3);
+}
+
+/* GUEST LOGIN TO CONTINUE BUTTON */
+.guest-login-button {
+  background: #6558e8;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.guest-login-button:hover {
+  background: #5144d2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(101, 88, 232, 0.2);
+}
+
+/* BACK TO DASHBOARD BUTTON */
+.back-dashboard-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #6558e8;
+  border: 1.5px solid #6558e8;
+  padding: 10px 20px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin: 15px;
+}
+
+.back-dashboard-button:hover {
+  background: #6558e8;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(101, 88, 232, 0.2);
+}
+

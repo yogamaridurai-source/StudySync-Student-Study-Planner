@@ -12,8 +12,11 @@ import {
   deleteTask,
 } from "../services/taskService";
 
-const FOCUS_API = "https://studysync-backend-mtgo.onrender.com/api/focus";
-const STREAK_API = "https://studysync-backend-mtgo.onrender.com/api/streaks";
+const FOCUS_API =
+  "https://studysync-backend-mtgo.onrender.com/api/focus";
+
+const STREAK_API =
+  "https://studysync-backend-mtgo.onrender.com/api/streaks";
 
 // JWT Authentication
 const getAuthHeaders = () => ({
@@ -48,7 +51,6 @@ const getLoggedInUserName = () => {
 
   let name = savedName;
 
-  // If name is unavailable, use email username
   if (!name) {
     const email =
       user.email ||
@@ -60,7 +62,6 @@ const getLoggedInUserName = () => {
       : "Student";
   }
 
-  // Format username
   return String(name)
     .replace(/[._-]+/g, " ")
     .replace(/\s+/g, " ")
@@ -83,7 +84,7 @@ const getSessionDate = (session) => {
   return Number.isNaN(date.getTime()) ? null : date;
 };
 
-function Dashboard() {
+function Dashboard({ isAuthenticated = false, onLoginRequest }) {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -99,10 +100,20 @@ function Dashboard() {
     totalPoints: 0,
   });
 
-  const userName = getLoggedInUserName();
+  const userName = isAuthenticated
+    ? getLoggedInUserName()
+    : "Student";
+
+  // Login required alert
+  const requireLogin = () => {
+    alert("Please login to access this feature.");
+    onLoginRequest?.();
+  };
 
   // LOAD DASHBOARD DATA
   const loadDashboardData = async () => {
+    if (!isAuthenticated) return;
+
     try {
       setError("");
 
@@ -155,7 +166,6 @@ function Dashboard() {
 
       if (results[1].status === "fulfilled") {
         const focusData = results[1].value;
-
         const sessions = getArray(focusData, "sessions");
 
         const today = new Date().toDateString();
@@ -199,7 +209,6 @@ function Dashboard() {
         currentStreak,
         totalPoints,
       });
-
     } catch (err) {
       console.error("Dashboard error:", err);
       setError("Dashboard data loading failed.");
@@ -208,13 +217,34 @@ function Dashboard() {
     }
   };
 
+  // LOAD DATA BASED ON LOGIN STATUS
   useEffect(() => {
+    if (!isAuthenticated) {
+      setTasks([]);
+
+      setExtraStats({
+        todayStudyMinutes: 0,
+        currentStreak: 0,
+        totalPoints: 0,
+      });
+
+      setLoading(false);
+      setError("");
+      return;
+    }
+
+    setLoading(true);
     loadDashboardData();
-  }, []);
+  }, [isAuthenticated]);
 
   // ADD TASK
   const handleAddTask = async (e) => {
     e.preventDefault();
+
+    if (!isAuthenticated) {
+      requireLogin();
+      return;
+    }
 
     if (!title.trim() || !subject.trim()) return;
 
@@ -245,6 +275,11 @@ function Dashboard() {
 
   // TOGGLE TASK
   const handleToggle = async (task) => {
+    if (!isAuthenticated) {
+      requireLogin();
+      return;
+    }
+
     try {
       const updated = await updateTask(task._id, {
         completed: !task.completed,
@@ -265,6 +300,11 @@ function Dashboard() {
 
   // DELETE TASK
   const handleDelete = async (id) => {
+    if (!isAuthenticated) {
+      requireLogin();
+      return;
+    }
+
     try {
       await deleteTask(id);
 
@@ -294,7 +334,10 @@ function Dashboard() {
   return (
     <main className="main-content">
 
-      <Header />
+     <Header
+  isAuthenticated={isAuthenticated}
+  onLoginRequest={onLoginRequest}
+/>
 
       {/* ERROR MESSAGE */}
       {error && (
@@ -318,12 +361,21 @@ function Dashboard() {
           </p>
 
           <h1>
-            Welcome back, {userName}! 👋
+            {isAuthenticated
+              ? `Welcome back, ${userName}! 👋`
+              : "Welcome to StudySync! 👋"}
           </h1>
 
           <p>
             Stay focused, plan your day, and achieve your goals.
           </p>
+
+          {!isAuthenticated && (
+            <p className="guest-message">
+              Explore StudySync and organize your learning journey.
+              Login to manage your personal study activities.
+            </p>
+          )}
         </div>
 
         <div className="welcome-illustration">
@@ -418,7 +470,20 @@ function Dashboard() {
             </span>
           </div>
 
-          {loading ? (
+          {!isAuthenticated ? (
+            <div className="guest-empty-state">
+              <p>🔒</p>
+              <h3>Your study tasks will appear here.</h3>
+              <p>Login to create and manage your personal tasks.</p>
+              <button
+  type="button"
+  className="guest-login-button"
+  onClick={onLoginRequest}
+>
+  Login to Continue
+</button>
+            </div>
+          ) : loading ? (
             <p className="loading">
               Loading tasks...
             </p>

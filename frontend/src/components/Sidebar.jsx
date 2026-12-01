@@ -21,10 +21,10 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   ChevronRight,
-  LogOut,
 } from "lucide-react";
 
-const NOTIFICATION_API = "https://studysync-backend-mtgo.onrender.com/api/notifications";
+const NOTIFICATION_API =
+  "https://studysync-backend-mtgo.onrender.com/api/notifications";
 
 function getUserDetails() {
   try {
@@ -158,12 +158,17 @@ const menuGroups = [
   },
 ];
 
-function Sidebar({ activePage, setActivePage }) {
+function Sidebar({
+  activePage,
+  setActivePage,
+  isAuthenticated = true,
+  onLoginRequest,
+}) {
   const [collapsed, setCollapsed] = useState(false);
   const [user, setUser] = useState(getUserDetails);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  // LOAD LOGGED-IN USER DETAILS
+  // UPDATE USER DETAILS
   useEffect(() => {
     const updateUser = () => {
       setUser(getUserDetails());
@@ -182,7 +187,10 @@ function Sidebar({ activePage, setActivePage }) {
       try {
         const token = localStorage.getItem("studysyncToken");
 
-        if (!token) return;
+        if (!token || !isAuthenticated) {
+          setUnreadCount(0);
+          return;
+        }
 
         const response = await fetch(NOTIFICATION_API, {
           headers: {
@@ -209,7 +217,18 @@ function Sidebar({ activePage, setActivePage }) {
     };
 
     fetchUnreadNotifications();
-  }, [activePage]);
+  }, [activePage, isAuthenticated]);
+
+  // NAVIGATION WITH LOGIN PROTECTION
+  const handleNavigation = (page) => {
+    if (!isAuthenticated && page !== "dashboard") {
+      alert("Please login to access this feature.");
+      onLoginRequest?.();
+      return;
+    }
+
+    setActivePage(page);
+  };
 
   // USER AVATAR INITIALS
   const initials = user.name
@@ -225,7 +244,6 @@ function Sidebar({ activePage, setActivePage }) {
 
       {/* BRAND HEADER */}
       <div className="sidebar-brand-row">
-
         <div className="brand">
           <span className="brand-icon">
             <Sparkles size={22} strokeWidth={2.3} />
@@ -251,19 +269,15 @@ function Sidebar({ activePage, setActivePage }) {
             <PanelLeftClose size={19} />
           )}
         </button>
-
       </div>
 
       {/* NAVIGATION */}
       <nav className="sidebar-nav">
-
         {menuGroups.map((group) => (
           <div className="sidebar-menu-group" key={group.title}>
 
             {!collapsed && (
-              <p className="menu-title">
-                {group.title}
-              </p>
+              <p className="menu-title">{group.title}</p>
             )}
 
             {collapsed && (
@@ -279,12 +293,9 @@ function Sidebar({ activePage, setActivePage }) {
                   key={item.id}
                   type="button"
                   title={collapsed ? item.label : ""}
-                  className={`nav-item ${
-                    isActive ? "active" : ""
-                  }`}
-                  onClick={() => setActivePage(item.id)}
+                  className={`nav-item ${isActive ? "active" : ""}`}
+                  onClick={() => handleNavigation(item.id)}
                 >
-
                   <span className="nav-icon-wrapper">
                     <Icon
                       className="nav-icon"
@@ -299,11 +310,12 @@ function Sidebar({ activePage, setActivePage }) {
                     </span>
                   )}
 
-                  {item.id === "notifications" && unreadCount > 0 && (
-                    <span className="notification-badge">
-                      {unreadCount > 99 ? "99+" : unreadCount}
-                    </span>
-                  )}
+                  {item.id === "notifications" &&
+                    unreadCount > 0 && (
+                      <span className="notification-badge">
+                        {unreadCount > 99 ? "99+" : unreadCount}
+                      </span>
+                    )}
 
                   {isActive && !collapsed && (
                     <ChevronRight
@@ -311,26 +323,21 @@ function Sidebar({ activePage, setActivePage }) {
                       size={15}
                     />
                   )}
-
                 </button>
               );
             })}
-
           </div>
         ))}
-
       </nav>
 
       {/* SIDEBAR FOOTER */}
       <div className="sidebar-bottom">
-
         <button
           type="button"
           className="student-card"
           title="Open Settings & Profile"
-          onClick={() => setActivePage("settings")}
+          onClick={() => handleNavigation("settings")}
         >
-
           <div className="avatar">
             {initials}
             <span className="online-indicator" />
@@ -339,8 +346,14 @@ function Sidebar({ activePage, setActivePage }) {
           {!collapsed && (
             <>
               <div className="student-info">
-                <strong>{user.name}</strong>
-                <small>{user.email || "Study smarter ✨"}</small>
+                <strong>
+                  {isAuthenticated ? user.name : "Guest User"}
+                </strong>
+                <small>
+                  {isAuthenticated
+                    ? user.email || "Study smarter ✨"
+                    : "Login to access your account"}
+                </small>
               </div>
 
               <Settings
@@ -349,9 +362,7 @@ function Sidebar({ activePage, setActivePage }) {
               />
             </>
           )}
-
         </button>
-
       </div>
 
     </aside>

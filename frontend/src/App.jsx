@@ -27,8 +27,9 @@ function App() {
   const [user, setUser] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [theme, setTheme] = useState("light");
+  const [showAuth, setShowAuth] = useState(false);
 
-  // Load the logged-in user's theme from MongoDB
+  // Load logged-in user's theme from MongoDB
   useEffect(() => {
     if (!user) {
       setTheme("light");
@@ -65,7 +66,7 @@ function App() {
     fetchTheme();
   }, [user, activePage]);
 
-  // Apply theme throughout the application
+  // Apply theme throughout application
   useEffect(() => {
     const applyTheme = () => {
       const isDark =
@@ -91,7 +92,7 @@ function App() {
     };
   }, [theme]);
 
-  // Check login session
+  // Check existing login session
   useEffect(() => {
     const checkLogin = async () => {
       const token = localStorage.getItem("studysyncToken");
@@ -137,6 +138,24 @@ function App() {
     checkLogin();
   }, []);
 
+  // Handle successful login or registration
+  const handleAuthenticated = (authenticatedUser) => {
+    setUser(authenticatedUser);
+    setShowAuth(false);
+    setActivePage("dashboard");
+  };
+
+  // Open login page
+  const handleLoginRequest = () => {
+    setShowAuth(true);
+  };
+
+  // Return to public dashboard
+  const handleBackToDashboard = () => {
+    setShowAuth(false);
+    setActivePage("dashboard");
+  };
+
   // Logout
   const handleLogout = () => {
     localStorage.removeItem("studysyncToken");
@@ -145,6 +164,7 @@ function App() {
     setUser(null);
     setTheme("light");
     setActivePage("dashboard");
+    setShowAuth(false);
 
     document.body.classList.remove("dark-theme");
   };
@@ -157,18 +177,56 @@ function App() {
     );
   }
 
-  if (!user) {
-    return <Auth onAuthenticated={setUser} />;
+  // Show login/register page when requested
+  if (!user && showAuth) {
+    return (
+      <div>
+       <button
+  type="button"
+  className="back-dashboard-button"
+  onClick={handleBackToDashboard}
+>
+  ← Back to Dashboard
+</button>
+
+        <Auth onAuthenticated={handleAuthenticated} />
+      </div>
+    );
   }
 
+  // PUBLIC DASHBOARD - No login required to view
+ if (!user) {
+  return (
+    <div className="app-layout public-app-layout">
+
+      <Sidebar
+        activePage={activePage}
+        setActivePage={setActivePage}
+        isAuthenticated={false}
+        onLoginRequest={handleLoginRequest}
+      />
+
+      <main className="app-main-content">
+        <Dashboard
+          isAuthenticated={false}
+          onLoginRequest={handleLoginRequest}
+        />
+      </main>
+
+    </div>
+  );
+}
+  // LOGGED-IN USER APPLICATION
   return (
     <div className="app-layout">
+
       <Sidebar
         activePage={activePage}
         setActivePage={setActivePage}
       />
 
       <main className="app-main-content">
+
         <div className="app-user-bar">
           <span>
             Welcome, {user.fullName || user.name || user.email}!
@@ -179,7 +237,12 @@ function App() {
           </button>
         </div>
 
-        {activePage === "dashboard" && <Dashboard />}
+        {activePage === "dashboard" && (
+          <Dashboard
+            isAuthenticated={true}
+            onLoginRequest={handleLoginRequest}
+          />
+        )}
 
         {activePage === "tasks" && <Tasks />}
 
@@ -208,6 +271,7 @@ function App() {
         {activePage === "materials" && <StudyMaterials />}
 
         {activePage === "settings" && <Settings />}
+
       </main>
     </div>
   );
