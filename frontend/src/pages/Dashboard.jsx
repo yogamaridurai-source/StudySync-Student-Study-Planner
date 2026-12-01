@@ -334,10 +334,10 @@ function Dashboard({ isAuthenticated = false, onLoginRequest }) {
   return (
     <main className="main-content">
 
-     <Header
-  isAuthenticated={isAuthenticated}
-  onLoginRequest={onLoginRequest}
-/>
+      <Header
+        isAuthenticated={isAuthenticated}
+        onLoginRequest={onLoginRequest}
+      />
 
       {/* ERROR MESSAGE */}
       {error && (
@@ -353,35 +353,172 @@ function Dashboard({ isAuthenticated = false, onLoginRequest }) {
         </div>
       )}
 
-      {/* WELCOME SECTION */}
-      <section className="welcome-section">
-        <div>
-          <p className="welcome-tag">
-            YOUR LEARNING JOURNEY
+      {/* UPDATED WELCOME BANNER ONLY */}
+      <section
+        className="welcome-section"
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "24px",
+          flexWrap: "wrap",
+          padding: "38px 42px",
+          minHeight: "220px",
+          borderRadius: "22px",
+          background:
+            "linear-gradient(120deg, #172554 0%, #3730a3 52%, #6d28d9 100%)",
+          color: "#ffffff",
+          boxShadow: "0 12px 30px rgba(55, 48, 163, 0.20)",
+        }}
+      >
+        <div style={{ position: "relative", zIndex: 2 }}>
+
+          <p
+            style={{
+              display: "inline-block",
+              padding: "7px 13px",
+              margin: "0 0 16px",
+              borderRadius: "30px",
+              background: "rgba(255,255,255,0.15)",
+              color: "#e0e7ff",
+              fontSize: "12px",
+              fontWeight: "700",
+              letterSpacing: "1.5px",
+            }}
+          >
+            ✨ YOUR LEARNING JOURNEY
           </p>
 
-          <h1>
+          <h1
+            style={{
+              margin: "0 0 12px",
+              color: "#ffffff",
+              fontSize: "clamp(25px, 4vw, 36px)",
+              fontWeight: "800",
+              lineHeight: "1.25",
+            }}
+          >
             {isAuthenticated
               ? `Welcome back, ${userName}! 👋`
               : "Welcome to StudySync! 👋"}
           </h1>
 
-          <p>
+          <p
+            style={{
+              margin: "0",
+              maxWidth: "520px",
+              color: "#e0e7ff",
+              fontSize: "15px",
+              lineHeight: "1.8",
+            }}
+          >
             Stay focused, plan your day, and achieve your goals.
+            Make every study session count!
           </p>
 
           {!isAuthenticated && (
-            <p className="guest-message">
+            <p
+              className="guest-message"
+              style={{
+                marginTop: "12px",
+                color: "#c7d2fe",
+                fontSize: "13px",
+                lineHeight: "1.7",
+              }}
+            >
               Explore StudySync and organize your learning journey.
               Login to manage your personal study activities.
             </p>
           )}
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "9px",
+              marginTop: "22px",
+              color: "#ffffff",
+              fontSize: "13px",
+              fontWeight: "600",
+            }}
+          >
+            <span>🎯</span>
+            <span>Learn Better. Stay Consistent. Achieve More.</span>
+          </div>
+
         </div>
 
-        <div className="welcome-illustration">
-          📖
-          <span>✦</span>
+        <div
+          style={{
+            position: "relative",
+            zIndex: 1,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "145px",
+            height: "145px",
+            minWidth: "110px",
+            borderRadius: "50%",
+            background: "rgba(255,255,255,0.13)",
+            border: "1px solid rgba(255,255,255,0.22)",
+            fontSize: "70px",
+            boxShadow: "0 8px 25px rgba(0,0,0,0.12)",
+          }}
+        >
+          📚
+
+          <span
+            style={{
+              position: "absolute",
+              top: "8px",
+              right: "5px",
+              fontSize: "25px",
+            }}
+          >
+            ✨
+          </span>
+
+          <span
+            style={{
+              position: "absolute",
+              bottom: "8px",
+              left: "5px",
+              fontSize: "22px",
+            }}
+          >
+            ⭐
+          </span>
         </div>
+
+        {/* Decorative background circles */}
+        <div
+          style={{
+            position: "absolute",
+            width: "220px",
+            height: "220px",
+            borderRadius: "50%",
+            background: "rgba(255,255,255,0.045)",
+            top: "-110px",
+            right: "100px",
+            pointerEvents: "none",
+          }}
+        />
+
+        <div
+          style={{
+            position: "absolute",
+            width: "160px",
+            height: "160px",
+            borderRadius: "50%",
+            background: "rgba(255,255,255,0.05)",
+            bottom: "-100px",
+            right: "260px",
+            pointerEvents: "none",
+          }}
+        />
+
       </section>
 
       {/* MAIN TASK STATISTICS */}
@@ -476,12 +613,12 @@ function Dashboard({ isAuthenticated = false, onLoginRequest }) {
               <h3>Your study tasks will appear here.</h3>
               <p>Login to create and manage your personal tasks.</p>
               <button
-  type="button"
-  className="guest-login-button"
-  onClick={onLoginRequest}
->
-  Login to Continue
-</button>
+                type="button"
+                className="guest-login-button"
+                onClick={onLoginRequest}
+              >
+                Login to Continue
+              </button>
             </div>
           ) : loading ? (
             <p className="loading">
